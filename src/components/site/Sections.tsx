@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Calendar, Check, ClipboardList, Route, Users } from "lucide-react";
+import { Calendar, Check, Route, Users } from "lucide-react";
 
 import heroImage from "@/assets/bfw-hero-image.webp";
 import overviewImage from "@/assets/section-services-image-jpg.png";
@@ -125,22 +125,16 @@ export function Overview() {
 
 const householdOfferings = [
   {
-    title: "The Build Journey",
-    kicker: "Financial Coaching",
-    text: "Personalized 1:1 financial coaching designed to help you navigate decisions, build healthy habits, and move forward with greater clarity and confidence.",
+    title: "Personalized Financial Coaching",
+    text: "One-on-one support to help you address specific financial concerns, navigate decisions, and build healthy financial habits with greater clarity and confidence.",
     icon: Route,
+    orangeTitle: true,
   },
   {
-    title: "The Budget Build",
-    kicker: "One-time budgeting session",
-    text: "A one-time budgeting session where we work together to create a realistic spending plan that reflects your priorities and goals.",
-    icon: ClipboardList,
-  },
-  {
-    title: "The Budget Mixer",
-    kicker: "Engaging group experience",
-    text: "A collaborative experience that helps participants learn practical budgeting skills in a supportive, low-pressure environment.",
+    title: "Budgeting Together",
+    text: "Gather your friends or family for an engaging, interactive experience where you can explore your money styles and develop practical budgeting skills in a fun, supportive environment.",
     icon: Users,
+    orangeTitle: true,
   },
 ];
 
@@ -183,14 +177,17 @@ export function Services() {
               </h3>
             </div>
             <div className="flex flex-1 flex-col gap-5 p-6">
+              <p className="text-base leading-relaxed text-navy-blue-sat50">
+                Financial wellness is personal. We believe the path to achieving it should reflect your unique circumstances, priorities, and goals.
+              </p>
               {householdOfferings.map((item) => (
                 <div key={item.title} className="flex gap-3">
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-sky-blue/15 text-navy-blue">
                     <item.icon className="size-5" aria-hidden />
                   </span>
                   <div>
-                    <p className="font-bold text-navy-blue">{item.title}</p>
-                    <p className="text-base font-semibold text-burnt-orange">{item.kicker}</p>
+                    <p className={`font-bold ${item.orangeTitle ? "text-burnt-orange" : "text-navy-blue"}`}>{item.title}</p>
+                    {item.kicker ? <p className="text-base font-semibold text-burnt-orange">{item.kicker}</p> : null}
                     <p className="mt-1 text-base leading-relaxed text-navy-blue-sat50">{item.text}</p>
                   </div>
                 </div>
